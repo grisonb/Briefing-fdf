@@ -1,3 +1,75 @@
+VERSION PÉRENNE v2026.32 — 2026-11-22
+Base : pérenne v2026.31 (34de2c5) + correction RTBA de la TEST v5.51
+       (Briefing_fdf_TEST, d19f3e7)
+===============================================================================
+
+CORRECTIF URGENT — CARTE AZBA / SUP AIP COUVERTE DE FAUX RTBA MAGENTA
+- Sauvegarde : tag Git avant-promotion-v2026.32 sur 34de2c5 (v2026.31).
+- Constat : depuis le week-end du 21-22/11, SDVFR renvoie dans la réponse « RTBA »
+  TOUTES ses zones (SUP AIP, ZSM, zones créées ou activées par NOTAM : 737
+  éléments le 22/11, aucune vraie RTBA un dimanche), au nouveau format de champs
+  (startValidity, lowerLimit… au lieu de start_validity, lower_limit…). Le module
+  RTBA prenait chaque élément pour une RTBA sans horaire lisible, donc « actif par
+  prudence » : 656 secteurs magenta « Actif ? → ? » sur toute la France (exemple :
+  LF_2026_053, SUP AIP 53/2026, réseau de ZRT valable jusqu'en 2028).
+- Vérifié sur une copie de la v2026.31 avec la réponse publique du NAS du 22/11
+  (aucune demande à SDVFR) : même défaut que la TEST v5.50.
+
+REPRIS (TEST v5.51, module RTBA seulement)
+- Seules les vraies RTBA sont gardées : type AZBA ou sous-type RTBA
+  (bfgRtbaIsRealRtba_, bfgRtbaOnlyReal_), à la réception (avant le cache local) et
+  à la lecture du cache local (copies d'avant la v2026.32 filtrées).
+- Lecture de l'ancien et du nouveau format SDVFR (bfgNormalizeRtbaZone_).
+- Créneaux : un élément = un créneau ; créneaux détaillés du nouveau format
+  (activations) lus plage par plage (bfgRtbaWindows_, bfgRtbaSlotsFromItem_).
+  Une RTBA sans horaire lisible n'est jamais dessinée.
+- Messages cohérents avec le dessin.
+
+ADAPTATIONS PÉRENNES
+- Aucun « SDVFR » visible : « RTBA : mis à jour à HH:MM — N RTBA illisible(s)
+  non affichée(s) : consulter la page AZBA du SIA. » ; si rien n'est dessiné :
+  « ⚠️ RTBA : N RTBA illisible(s) non affichée(s) : consulter la page AZBA du
+  SIA. » ; aucune RTBA : message pérenne inchangé « Aucune activation RTBA à
+  afficher (activations commençant avant le coucher du soleil moins 30 min). ».
+- bfgRtbaWindows_ = copie, propre au module RTBA, de la lecture des créneaux de la
+  couche « Zones NOTAM » de la TEST v5.50 ; cette couche n'est PAS reprise.
+- Conservés : titres, apple-mobile-web-app-title, h1, nom du manifest, APP_VERSION =
+  numéro seul, purge limitée à 'briefing-fdf-v', panneaux NPF-Q400 et Diagnostic
+  masqués, TDF_FORCE_DISPLAY_OVERRIDE = false, textes sans SDVFR.
+- Non touchés : ordre des règles de sw.js, caches de données et migration,
+  constantes figées à 5.07, persistance NOTAM, valeurs du surligneur Apple Pencil,
+  dessin des SUP AIP, filtres RTBA (FL, nuit, coucher du soleil), fenêtre RTBA.
+
+IDENTITÉ v2026.32
+- APP_VERSION 2026.32 ; manifest.json?v=2026.32 ; source=bfg-v2026.32 ; description
+  du manifest ; service worker 2026.32, cache
+  briefing-fdf-v2026-32-rtba-seulement-v551-r1.
+
+DÉPENDANCES SERVEUR (aucune modification)
+- NAS et worker VPS inchangés.
+
+ESSAIS (22/11/2026 — Chrome sans interface piloté par CDP ; NAS simulé servant
+les copies des réponses SDVFR du NAS du 22/11 11:40 / 11:45 ; aucune demande à
+SDVFR, aucun accès au vrai NAS ni au vrai VPS hors lecture publique)
+- v2026.31 sur la réponse du 22/11 : 656 secteurs magenta (défaut reproduit).
+- v2026.32 sur la réponse du 22/11 : 0 secteur, « Aucune activation RTBA à
+  afficher… » ; 168 zones SUP AIP identiques à la v2026.31.
+- Semaine : 30 vraies RTBA du 28/09 décalées au 22/11, ancien et nouveau format,
+  ajoutées à la réponse du 22/11 : 9 secteurs, les mêmes que la v2026.31 (mêmes
+  limites et créneaux, ex. 45 S6.1 MACONNAIS NORD-EST, 800 ft ASFC / FL85) ;
+  v2026.31 sur les mêmes données : 665 secteurs (9 + 656 faux).
+- RTBA sans horaire : non dessinée, message « ⚠️ RTBA : 1 RTBA illisible(s) non
+  affichée(s) : consulter la page AZBA du SIA. ».
+- Cache local RTBA : 36 Ko au lieu de 1,8 Mo.
+- Non-régression : démarrage sans erreur JS, connexion (156 NOTAM SOFIA, 27
+  terrains, METAR), cartes des risques, FdS et GAAR du jour, Service Worker
+  2026.32, hors ligne, caches témoins de BFG TEST et de NPF-Q400 intacts, aucun
+  « SDVFR » visible (connecté et hors ligne).
+
+STATUTS v2026.32
+- RTBA réelles au nouveau format en semaine : À MESURER (essai sur RTBA du 28/09
+  converties ; aucune réponse réelle disponible un dimanche).
+
 VERSION PÉRENNE v2026.31 — 2026-10-13
 Base : pérenne v2026.30 (262d71c) + TEST v5.44, v5.45, v5.46, v5.47, v5.48
        (Briefing_fdf_TEST, d4ca3dd)

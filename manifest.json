@@ -1,7 +1,7 @@
 {
   "name": "Briefing FDF",
   "short_name": "Briefing",
-  "description": "Briefing FDF v2026.31 — TEST v5.44 à v5.48 : recherche NOTAM SOFIA à la première connexion, avancement en %, sans confirmation, fraîcheur des NOTAM",
+  "description": "Briefing FDF v2026.32 — carte AZBA / SUP AIP : seules les vraies RTBA sont dessinées (TEST v5.51)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
