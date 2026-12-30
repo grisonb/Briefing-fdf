@@ -1,3 +1,71 @@
+VERSION PÉRENNE v2026.33 — 2026-12-30
+Base : pérenne v2026.32 (375f5a5) + TEST v5.50, v5.52, v5.53, v5.54
+       (Briefing_fdf_TEST, ea34065)
+===============================================================================
+
+PROMOTION — UN COMMIT PAR VERSION TEST
+- Sauvegarde : tag Git avant-promotion-v2026.33 sur 375f5a5 (v2026.32).
+- Fusion à trois voies d'index.html, version par version (jamais de copie du fichier
+  TEST). Conflits : titre, numéro de version, et les deux endroits où la case TEST
+  « Afficher toutes les zones » côtoie la case « Zones NOTAM » (seule la seconde est
+  reprise). Pour chaque version, modification comparée à celle de la TEST :
+  identique, hors les 3 textes ci-dessous.
+- v5.51 : déjà dans la v2026.32, vérifiée ligne à ligne, rien ne manque.
+- Non reprise : v5.49 (Diagnostic TEST).
+
+REPRIS
+- v5.50 : carte SUP AIP, couche « Zones NOTAM » (zones créées ou activées par NOTAM,
+  métropole et Corse, jour en cours), contour en tirets : active (vert sarcelle),
+  activable (cyan), à venir (gris). Case cochée à chaque ouverture, légende, fenêtre
+  au toucher avec le texte du NOTAM. Ligne de fraîcheur : verte si le relevé a moins
+  de 2 h, rouge sinon. Hors ligne : même copie que la carte SUP AIP, avec la date du
+  relevé. Dessin des SUP AIP inchangé.
+- v5.52 : fenêtre des zones NOTAM : « Horaires du jour : HH:MM–HH:MM UTC » ou « En
+  vigueur du … au … UTC, sans horaire quotidien précisé », « … voir la ligne D) du
+  NOTAM », « … sans date de fin ».
+- v5.53 : « TAF non à jour » correct aux changements de mois et d'année ; TAF
+  incohérent (émission future, fin avant le début, plus de 30 h) jugé périmé.
+- v5.54 : site CNCASC en panne : « Site CNCASC indisponible pour le moment. » dans
+  les cadres concernés seulement ; « Accès Briefing » garde sa ligne verte, quel que
+  soit l'ordre d'arrivée ; « Actualiser » d'un cadre ne l'efface plus.
+
+ADAPTATIONS PÉRENNES
+- Textes sans le nom de la source (liste 0.B5) : « Zones NOTAM du JJ/MM à HH:MM »,
+  « Zones NOTAM : date du relevé inconnue. », « Zones NOTAM indisponibles (réponse
+  absente ou illisible). Le reste de la carte fonctionne normalement. »
+- Conservés : titres, manifest, APP_VERSION en numéro seul, purge limitée à
+  'briefing-fdf-v', panneaux NPF-Q400 et Diagnostic masqués,
+  TDF_FORCE_DISPLAY_OVERRIDE = false, bfgPublicErrorText_, source=bfg-v2026.33,
+  showAll = false, « Effacer » symétrique, « Forcer MAJ » limité à la pérenne.
+- Non touchés : ordre des règles de sw.js, constantes figées à 5.07, persistance
+  NOTAM, valeurs du surligneur Apple Pencil. NAS et VPS inchangés.
+
+IDENTITÉ v2026.33
+- APP_VERSION 2026.33 ; manifest.json?v=2026.33 ; service worker 2026.33, cache
+  briefing-fdf-v2026-33-zones-notam-v554-r1.
+
+ESSAIS (30/12/2026 — Chrome et WebKit pour Windows ; NAS simulé, vraies réponses des
+22/11 et 30/12 ; aucune recherche SOFIA ni demande SDVFR lancée)
+- A : aucun « SDVFR » visible (page connectée, toutes les fenêtres de la carte,
+  réponses absente / illisible / refusée, erreurs du serveur, hors ligne).
+- B : zones NOTAM identiques à la TEST v5.54 (31 le 22/11, 33 le 30/12 : noms,
+  états, limites, contours, couleurs) ; SUP AIP identiques à la v2026.32 (168 le
+  22/11, 171 le 30/12) ; ligne verte puis rouge après 2 h ; copie locale.
+- C : R 71 A SALON, CEREBOS, D 16 C GLENAN ; toucher réel sur la carte.
+- D : 9 cas de TAF, 18/18 (v2026.32 : 10 KO sur 18).
+- E : CNCASC en panne ou en marche, 16 contrôles par navigateur, tous OK.
+- F : ancien cache pérenne remplacé ; caches TEST et NPF-Q400 intacts, y compris
+  après « Effacer » et « Forcer MAJ » ; hors ligne : NOTAM, METAR, carte, VAC.
+- Non-régression comparée à la v2026.32 : aucun KO.
+- Non essayé : iPad réel, vraie connexion, vraie recherche SOFIA, Gmail réel ;
+  vraies RTBA au nouveau format (aucune dans le relevé du 30/12 ; essai sur
+  celles du 28/09 converties : 9 secteurs, comme la v2026.32).
+
+RETOUR ARRIÈRE
+- Une seule version : git revert <commit>, puis push (la v5.52 modifie la fenêtre de
+  la v5.50 : annuler la v5.52 avant la v5.50).
+- Tout : git revert --no-edit 375f5a5..<dernier commit v2026.33>, puis push.
+
 VERSION PÉRENNE v2026.32 — 2026-11-22
 Base : pérenne v2026.31 (34de2c5) + correction RTBA de la TEST v5.51
        (Briefing_fdf_TEST, d19f3e7)

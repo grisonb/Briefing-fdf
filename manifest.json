@@ -1,7 +1,7 @@
 {
   "name": "Briefing FDF",
   "short_name": "Briefing",
-  "description": "Briefing FDF v2026.32 — carte AZBA / SUP AIP : seules les vraies RTBA sont dessinées (TEST v5.51)",
+  "description": "Briefing FDF v2026.33 — zones NOTAM sur la carte SUP AIP, validité des TAF, message CNCASC (TEST v5.50 à v5.54)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
